@@ -12,35 +12,35 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 
-// Palette taken from the "الديكتاتور" cover: near-black, crimson, aged gold.
-val Ink = Color(0xFF0A0405)
-val Graphite = Color(0xFF14080A)
-val GraphiteHigh = Color(0xFF230C10)
-val Crimson = Color(0xFFD62F3B)
-val Gold = Color(0xFFD4AF6A)
+// Calm dark surfaces with teal and blue accents.
+val Ink = Color(0xFF101D24)
+val Graphite = Color(0xFF182A33)
+val GraphiteHigh = Color(0xFF203741)
+val Crimson = Color(0xFF63D8C4)
+val Gold = Color(0xFF8FB6F5)
 
 private val Scheme = darkColorScheme(
     primary = Crimson,
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF3A1519),
-    onPrimaryContainer = Color(0xFFFFD9DB),
+    primaryContainer = Color(0xFF21483F),
+    onPrimaryContainer = Color(0xFFB2F5E5),
     secondary = Gold,
-    onSecondary = Color(0xFF1A1205),
-    secondaryContainer = Color(0xFF3A1519),
-    onSecondaryContainer = Color(0xFFF2E9E4),
+    onSecondary = Color(0xFF112C49),
+    secondaryContainer = Color(0xFF21483F),
+    onSecondaryContainer = Color(0xFFE7F2F4),
     background = Ink,
-    onBackground = Color(0xFFF2E9E4),
+    onBackground = Color(0xFFE7F2F4),
     surface = Ink,
-    onSurface = Color(0xFFF2E9E4),
+    onSurface = Color(0xFFE7F2F4),
     surfaceVariant = Graphite,
-    onSurfaceVariant = Color(0xFFA08A86),
+    onSurfaceVariant = Color(0xFFAAC0C8),
     surfaceContainer = Graphite,
     surfaceContainerHigh = GraphiteHigh,
-    error = Color(0xFFFF7A59),
-    errorContainer = Color(0xFF2A140E),
-    onErrorContainer = Color(0xFFFFB59E),
-    outline = Color(0xFF3A1519),
-    outlineVariant = Color(0xFF2A1013),
+    error = Color(0xFFFFA88F),
+    errorContainer = Color(0xFF402A28),
+    onErrorContainer = Color(0xFFFFC9B9),
+    outline = Color(0xFF21483F),
+    outlineVariant = Color(0xFF30454E),
 )
 
 private val PlexArabic = FontFamily(
