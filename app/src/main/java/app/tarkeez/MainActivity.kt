@@ -73,7 +73,8 @@ private fun Root() {
 
     val tabs = listOf(
         TabSpec("الحظر", Icons.Default.Shield),
-        TabSpec("الصارم", Icons.Default.Lock),
+        TabSpec("الحدود", Icons.Default.Lock),
+        TabSpec("الصارم", Icons.Default.Shield),
         TabSpec("الإحصاءات", Icons.Default.BarChart),
         TabSpec("السجل", Icons.Default.History),
         TabSpec("المزيد", Icons.Default.MoreHoriz),
@@ -96,10 +97,11 @@ private fun Root() {
         Box(Modifier.padding(padding)) {
             when (tab) {
                 0 -> BlockingScreen(onEditSchedule = { editing = it })
-                1 -> StrictModeScreen()
-                2 -> InsightsScreen()
-                3 -> HistoryScreen()
-                4 -> MoreScreen()
+                1 -> DailyLimitsScreen()
+                2 -> StrictModeScreen()
+                3 -> InsightsScreen()
+                4 -> HistoryScreen()
+                5 -> MoreScreen()
             }
         }
     }
