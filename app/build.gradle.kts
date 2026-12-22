@@ -12,8 +12,8 @@ android {
         applicationId = "app.tarkeez"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // A fixed key kept in the repo so every CI build is signed the same way and can be
