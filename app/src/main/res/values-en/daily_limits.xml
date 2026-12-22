@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_limits">Daily limits</string>
+    <string name="daily_limits_description">Choose an app and set its daily usage limit. Once reached, it stays blocked until tomorrow.</string>
+    <string name="usage_access_required">Usage access is required to measure time.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="no_limit">No limit</string>
+    <string name="limit_minutes">%1$d minutes per day</string>
+    <string name="locked_today">Locked until tomorrow</string>
+    <string name="minutes_label">Duration in minutes</string>
+    <string name="save_limit">Save</string>
+    <string name="remove_limit">Remove limit</string>
+    <string name="cancel_limit">Cancel</string>
+</resources>
