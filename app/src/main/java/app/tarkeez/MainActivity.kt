@@ -76,7 +76,7 @@ private fun Root() {
 
     val tabs = listOf(
         TabSpec("الحظر", Icons.Default.Shield),
-        TabSpec(androidx.compose.ui.res.stringResource(R.string.daily_limits), Icons.Default.Lock),
+        TabSpec("الحدود", Icons.Default.Lock),
         TabSpec("الصارم", Icons.Default.Shield),
         TabSpec("الإحصاءات", Icons.Default.BarChart),
         TabSpec("السجل", Icons.Default.History),
@@ -92,7 +92,8 @@ private fun Root() {
                         selected = tab == index,
                         onClick = { tab = index },
                         icon = { Icon(spec.icon, contentDescription = spec.label) },
-                        label = { Text(spec.label) }
+                        alwaysShowLabel = false,
+                        label = { Text(spec.label, maxLines = 1, softWrap = false, fontSize = androidx.compose.ui.unit.TextUnit.Unspecified) }
                     )
                 }
             }
