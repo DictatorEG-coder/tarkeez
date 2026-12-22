@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="daily_limits">Daily limits</string>
-    <string name="daily_limits_description">Choose an app and set its daily usage limit. Once reached, it stays blocked until tomorrow.</string>
-    <string name="usage_access_required">Usage access is required to measure time.</string>
-    <string name="open_settings">Open settings</string>
-    <string name="no_limit">No limit</string>
-    <string name="limit_minutes">%1$d minutes per day</string>
-    <string name="locked_today">Locked until tomorrow</string>
-    <string name="minutes_label">Duration in minutes</string>
-    <string name="save_limit">Save</string>
-    <string name="remove_limit">Remove limit</string>
-    <string name="cancel_limit">Cancel</string>
+    <string name="daily_limits">الحدود اليومية</string>
+    <string name="daily_limits_description">اختر تطبيقًا وحدد وقت استخدامه اليومي. بعد انتهاء الوقت يبقى محظورًا حتى اليوم التالي.</string>
+    <string name="usage_access_required">فعّل الوصول إلى بيانات الاستخدام لقياس الوقت.</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="no_limit">بدون حد</string>
+    <string name="limit_minutes">%1$d دقيقة يوميًا</string>
+    <string name="locked_today">محظور حتى الغد</string>
+    <string name="minutes_label">المدة بالدقائق</string>
+    <string name="save_limit">حفظ</string>
+    <string name="remove_limit">إزالة الحد</string>
+    <string name="cancel_limit">إلغاء</string>
 </resources>
