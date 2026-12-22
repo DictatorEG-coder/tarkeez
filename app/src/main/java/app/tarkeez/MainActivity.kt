@@ -7,6 +7,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -47,7 +50,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             TarkeezTheme {
-                Surface(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF203741), Color(0xFF101D24))))) {
                     Root()
                 }
             }
@@ -73,7 +76,7 @@ private fun Root() {
 
     val tabs = listOf(
         TabSpec("الحظر", Icons.Default.Shield),
-        TabSpec("الحدود", Icons.Default.Lock),
+        TabSpec(androidx.compose.ui.res.stringResource(R.string.daily_limits), Icons.Default.Lock),
         TabSpec("الصارم", Icons.Default.Shield),
         TabSpec("الإحصاءات", Icons.Default.BarChart),
         TabSpec("السجل", Icons.Default.History),
@@ -81,6 +84,7 @@ private fun Root() {
     )
 
     Scaffold(
+        containerColor = Color.Transparent,
         bottomBar = {
             NavigationBar {
                 tabs.forEachIndexed { index, spec ->
