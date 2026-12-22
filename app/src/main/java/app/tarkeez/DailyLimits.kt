@@ -41,6 +41,7 @@ object DailyLimits {
     fun locked(c: Context, pkg: String): Boolean = json(c, LOCKS).optLong(pkg, -1L) == day()
     /** Never allow a rule already locked today to be removed or weakened. */
     fun set(c: Context, pkg: String, minutes: Int): Boolean {
+        if (rules(c).containsKey(pkg)) check(c, pkg)
         if (locked(c, pkg)) return false
         val obj = json(c, RULES)
         if (minutes <= 0) obj.remove(pkg) else obj.put(pkg, minutes.coerceIn(1, 1440))
