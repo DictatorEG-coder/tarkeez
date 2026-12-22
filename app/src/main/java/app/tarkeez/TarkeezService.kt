@@ -43,6 +43,26 @@ class TarkeezService : AccessibilityService() {
         )
     }
 
+    private val limitHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var foregroundPackage: String? = null
+    private val limitTick = object : Runnable {
+        override fun run() {
+            val pkg = foregroundPackage
+            if (pkg != null && pkg != packageName && DailyLimits.rules(this@TarkeezService).containsKey(pkg)) {
+                if (DailyLimits.check(this@TarkeezService, pkg) != null) {
+                    block(pkg, appLabel(pkg), "daily_limit", true)
+                    return
+                }
+                limitHandler.postDelayed(this, 5000L)
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        limitHandler.removeCallbacks(limitTick)
+        super.onDestroy()
+    }
+
     private var lastBlockedKey: String? = null
     private var lastBlockedAt = 0L
 
@@ -52,6 +72,17 @@ class TarkeezService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val pkg = event.packageName?.toString() ?: return
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            foregroundPackage = pkg
+            limitHandler.removeCallbacks(limitTick)
+            if (pkg != packageName && DailyLimits.rules(this).containsKey(pkg)) {
+                if (DailyLimits.check(this, pkg) != null) {
+                    block(pkg, appLabel(pkg), "daily_limit", true)
+                    return
+                }
+                limitHandler.postDelayed(limitTick, 5000L)
+            }
+        }
         if (pkg == packageName) return
 
         if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
