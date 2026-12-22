@@ -49,7 +49,8 @@ class BlockedActivity : ComponentActivity() {
         BlockRepository.init(this)
 
         val name = intent.getStringExtra(EXTRA_NAME) ?: "هذا"
-        val reason = intent.getStringExtra(EXTRA_REASON) ?: ""
+        val rawReason = intent.getStringExtra(EXTRA_REASON) ?: ""
+        val reason = if (rawReason == "daily_limit") getString(R.string.locked_today) else rawReason
         val isApp = intent.getBooleanExtra(EXTRA_IS_APP, true)
 
         // Back must not return to the blocked app/site. Also swallow back
